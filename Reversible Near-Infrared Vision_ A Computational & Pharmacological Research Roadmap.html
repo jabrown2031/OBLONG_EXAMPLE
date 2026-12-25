@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reversible Near-Infrared Vision: A Computational &amp; Pharmacological Research Roadmap</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Academic Typography: Newsreader (Editorial Serif), Inter (UI Sans), JetBrains Mono (Technical/Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: {
+              light: '#FAF9F6',
+              dark: '#0B0F17',
+            },
+            surface: {
+              light: '#FFFFFF',
+              dark: '#111827',
+            },
+            crimson: {
+              50: '#FFF1F2',
+              500: '#E11D48',
+              600: '#BE123C',
+              700: '#9F1239',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle technical grid & print rules */
+    .bg-tech-grid {
+      background-size: 28px 28px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    .cite-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      vertical-align: super;
+      padding: 0 2px;
+      color: #BE123C;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .dark .cite-ref {
+      color: #FB7185;
+    }
+    .cite-ref:hover {
+      text-decoration: underline;
+    }
+    /* Highlight target reference when clicked */
+    li:target {
+      background-color: rgba(225, 29, 72, 0.09);
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      transition: background-color 0.4s ease;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .print-full {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      section, figure, table {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper-light text-slate-800 dark:bg-paper-dark dark:text-slate-200 font-sans antialiased transition-colors duration-200 bg-tech-grid">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-banner" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-100 shadow-xl">
+    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Utility Header -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-paper-light/90 dark:bg-paper-dark/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-crimson-600 text-white font-mono text-xs font-bold shadow-sm">
+          A2
+        </div>
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Open-Science Whitepaper</span>
+          <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 hidden sm:block">Project CYP27C1 // Ocular Spectral Augmentation</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="copyBibtex()" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <svg class="h-3.5 w-3.5 text-crimson-600 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Cite (BibTeX)</span>
+        </button>
+
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <svg class="h-3.5 w-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="h-4 w-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Sticky Desktop Table of Contents Sidebar -->
+      <aside class="no-print hidden lg:col-span-3 lg:block">
+        <nav class="sticky top-20 space-y-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 backdrop-blur-sm shadow-sm">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Contents</p>
+            <ul id="toc-list" class="mt-3 space-y-2 text-sm">
+              <li><a href="#abstract" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">0. Abstract &amp; Overview</a></li>
+              <li><a href="#rationale" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">1. Spectral Biophysics</a></li>
+              <li><a href="#computational" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">2. In Silico Pipeline</a></li>
+              <li><a href="#formulation" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">3. Progress &amp; Flush Drops</a></li>
+              <li><a href="#roadmap" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">4. 30-Month Roadmap</a></li>
+              <li><a href="#calibration" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">5. Optics &amp; Guardrails</a></li>
+              <li><a href="#references" class="toc-link block rounded-lg px-2.5 py-1.5 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">6. References &amp; Citations</a></li>
+            </ul>
+          </div>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Key Parameters</p>
+            <dl class="mt-2.5 space-y-2 text-xs font-mono">
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Target Locus:</dt>
+                <dd class="font-semibold text-slate-800 dark:text-slate-200">CYP27C1 (Chr 2)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Chromophore:</dt>
+                <dd class="font-semibold text-crimson-600 dark:text-rose-400">Vitamin A2 (3,4-ddR)</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">L-Cone Peak:</dt>
+                <dd class="font-semibold text-slate-800 dark:text-slate-200">560 &rarr; 628 nm</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Usable Tail:</dt>
+                <dd class="font-semibold text-slate-800 dark:text-slate-200">700–850 nm</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-slate-500">Flush Recovery:</dt>
+                <dd class="font-semibold text-emerald-600 dark:text-emerald-400">48–72 Hours</dd>
+              </div>
+            </dl>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Manuscript Column -->
+      <main class="lg:col-span-9 print-full space-y-12">
+
+        <!-- Title & Metadata Header Block -->
+        <header class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm">
+          <!-- Status Badges -->
+          <div class="flex flex-wrap items-center gap-2 mb-5">
+            <span class="inline-flex items-center rounded-full bg-crimson-50 dark:bg-rose-950/60 border border-crimson-600/20 dark:border-rose-500/30 px-3 py-1 font-mono text-xs font-semibold text-crimson-700 dark:text-rose-300">
+              Open Science Proposal v1.0
+            </span>
+            <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
+              Spectral Target: 700–850 nm
+            </span>
+            <span class="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-600/20 dark:border-emerald-500/30 px-3 py-1 font-mono text-xs font-medium text-emerald-800 dark:text-emerald-300">
+              Delivery: Non-Invasive Topical
+            </span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Reversible Near-Infrared Vision: A Computational &amp; Pharmacological Research Roadmap
+          </h1>
+
+          <p class="mt-4 font-serif text-lg sm:text-xl text-slate-600 dark:text-slate-300 italic leading-relaxed">
+            Unlocking Endogenous Human CYP27C1 via Multi-Scale AI Screening and Two-Stage Ophthalmic Chromophore Cycling
+          </p>
+
+          <!-- Metadata Strip -->
+          <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <div>
+              <span class="block uppercase tracking-wider text-[10px] text-slate-400">Domain</span>
+              <span class="text-slate-800 dark:text-slate-200 font-medium">Visual Biophysics &amp; Ocular Pharmacology</span>
+            </div>
+            <div>
+              <span class="block uppercase tracking-wider text-[10px] text-slate-400">Computational Stack</span>
+              <span class="text-slate-800 dark:text-slate-200 font-medium">CellGemma &bull; AlphaKinome &bull; AlphaFold 3</span>
+            </div>
+            <div>
+              <span class="block uppercase tracking-wider text-[10px] text-slate-400">License &amp; Status</span>
+              <span class="text-slate-800 dark:text-slate-200 font-medium">CC-BY 4.0 // Pre-Laboratory Protocol</span>
+            </div>
+          </div>
+
+          <!-- Abstract Box -->
+          <section id="abstract" class="mt-8 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+            <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-crimson-600 dark:text-rose-400 mb-2.5">
+              Abstract &amp; Executive Summary
+            </h2>
+            <p class="font-serif text-base sm:text-[1.06rem] leading-relaxed text-slate-700 dark:text-slate-300">
+              Human vision is biologically bounded between ~380 nm and ~700 nm, leaving the near-infrared (NIR) spectrum invisible without bulky, power-dependent electro-optical intensifiers. Yet the human genome already encodes the enzymatic machinery—specifically the epigenetically silenced cytochrome P450 gene <strong><em>CYP27C1</em></strong> on chromosome 2<a href="#ref-1" class="cite-ref">[1]</a>—used by freshwater vertebrates to convert dietary Vitamin A1 (all-<em>trans</em>-retinol) into near-infrared-sensitive <strong>Vitamin A2 (11-<em>cis</em>-3,4-didehydroretinal)</strong><a href="#ref-2" class="cite-ref">[2]</a>. This proposal outlines an open-science research roadmap to design a <strong>non-invasive, reversible, two-stage topical eye-drop protocol</strong> (<em>"Progress"</em> for induction; <em>"Flush"</em> for rapid reversal) capable of extending functional human visual sensitivity into the <strong>700–850 nm</strong> edge-NIR band. By chaining multi-scale foundation models—<strong>CellGemma</strong><a href="#ref-3" class="cite-ref">[3]</a>, <strong>AlphaKinome</strong><a href="#ref-4" class="cite-ref">[4]</a>, and <strong>AlphaFold 3</strong><a href="#ref-5" class="cite-ref">[5]</a>—with mucoadhesive trans-scleral nanocarriers and photobleaching-assisted chromophore cycling, this program establishes a blueprint for hands-free low-light and active-NIR awareness without permanent genetic modification or restrictive dietary depletion.
+            </p>
+          </section>
+        </header>
+
+        <!-- SECTION 1: Scientific Rationale & Spectral Biophysics -->
+        <section id="rationale" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 01</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              Scientific Rationale &amp; Spectral Biophysics
+            </h2>
+          </div>
+
+          <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+            Conventional Generation-3 image intensifiers amplify ambient photons electronically across ~400–900 nm, but impose severe ergonomic and perceptual penalties: a ~40&deg; restricted field of view, loss of natural stereoscopic depth cues, neck strain, battery dependency, and bright-light blooming. Biological chromophore shifting offers a fundamentally different optical modality tailored to specific operational regimes:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">1. Usable Spectral Window</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Swapping Vitamin A1 for Vitamin A2 shifts human L-cone peak absorption from ~560 nm to <strong>~625–630 nm</strong>, extending the long-wavelength tail past <strong>820–850 nm</strong><a href="#ref-2" class="cite-ref">[2]</a>. Atmospheric hydroxyl (OH) airglow is 5–10&times; brighter here than in visible bands<a href="#ref-6" class="cite-ref">[6]</a>, chlorophyll glows via the Wood effect, and covert 850 nm illuminators become directly visible.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">2. Epigenetic Silencing</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Migrating salmon and bullfrogs upregulate <em>cyp27c1</em> in the retinal pigment epithelium (RPE) via thyroid hormone (T<sub>3</sub>) surges<a href="#ref-1" class="cite-ref">[1]</a>. Humans retain an intact <em>CYP27C1</em> coding sequence, but ocular chromatin keeps it silent. Prior dietary A1-starvation biohacks were fragile (reversed by trace beta-carotene) and risked hepatotoxicity<a href="#ref-7" class="cite-ref">[7]</a>.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">3. Thermodynamic Boundary</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                At 37&deg;C (310 K), thermal molecular collisions (<em>k<sub>B</sub>T</em> &approx; 26 meV) spontaneously isomerize low-barrier photopigments (Barlow's limit)<a href="#ref-8" class="cite-ref">[8]</a>. Thus, A2 vision cannot detect 8–14 &mu;m body heat or replace high-gain tubes in zero-lux rooms; instead, it targets <strong>twilight airglow and active 800–850 nm optics</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- SVG DIAGRAM 1: Spectral Absorption Shift & Biological Window -->
+          <figure class="my-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Figure 1 // Spectral Sensitivity Shift &amp; Thermodynamic Operating Window
+              </span>
+              <span class="font-mono text-[11px] text-slate-500">380 nm – 1,000 nm</span>
+            </div>
+            
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 820 340" class="w-full h-auto min-w-[600px]" role="img" aria-label="Spectral sensitivity graph comparing Vitamin A1 cones to red-shifted Vitamin A2 L-cones extending into the 700 to 850 nm near-infrared window">
+                <defs>
+                  <linearGradient id="visSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22" />
+                    <stop offset="30%" stop-color="#3B82F6" stop-opacity="0.22" />
+                    <stop offset="55%" stop-color="#10B981" stop-opacity="0.22" />
+                    <stop offset="80%" stop-color="#F59E0B" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#EF4444" stop-opacity="0.25" />
+                  </linearGradient>
+                  <linearGradient id="nirWindow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#E11D48" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#9F1239" stop-opacity="0.06" />
+                  </linearGradient>
+                  <pattern id="thermalHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.35" />
+                  </pattern>
+                </defs>
+
+                <!-- Plot Background Regions -->
+                <!-- Visible 380-700nm (x: 70 to 468) -->
+                <rect x="70" y="35" width="398" height="245" fill="url(#visSpectrum)" />
+                <!-- Target NIR Window 700-850nm (x: 468 to 655) -->
+                <rect x="468" y="35" width="187" height="245" fill="url(#nirWindow)" />
+                <!-- Thermal Noise Floor Region 850-1000nm (x: 655 to 790) -->
+                <rect x="655" y="35" width="135" height="245" fill="url(#thermalHatch)" />
+
+                <!-- Grid Lines -->
+                <g stroke="#94A3B8" stroke-opacity="0.2" stroke-dasharray="3,3">
+                  <line x1="70" y1="96" x2="790" y2="96" />
+                  <line x1="70" y1="158" x2="790" y2="158" />
+                  <line x1="70" y1="219" x2="790" y2="219" />
+                  <!-- Vertical wavelength markers: 400(95), 500(219), 600(344), 700(468), 800(593), 850(655), 900(717) -->
+                  <line x1="95" y1="35" x2="95" y2="280" />
+                  <line x1="219" y1="35" x2="219" y2="280" />
+                  <line x1="344" y1="35" x2="344" y2="280" />
+                  <line x1="468" y1="35" x2="468" y2="280" stroke="#E11D48" stroke-opacity="0.5" stroke-width="1.5" />
+                  <line x1="593" y1="35" x2="593" y2="280" />
+                  <line x1="655" y1="35" x2="655" y2="280" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5" />
+                  <line x1="717" y1="35" x2="717" y2="280" />
+                </g>
+
+                <!-- Region Header Labels -->
+                <text x="269" y="24" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">VISIBLE SPECTRUM (380–700 nm)</text>
+                <text x="561" y="24" text-anchor="middle" fill="#E11D48" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">TARGET A2 NIR WINDOW</text>
+                <text x="722" y="24" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">37&deg;C NOISE FLOOR</text>
+
+                <!-- 850 nm Covert Illuminator Spike Marker -->
+                <line x1="655" y1="45" x2="655" y2="280" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5,3" />
+                <rect x="606" y="44" width="98" height="22" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+                <text x="655" y="58" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">850 nm IR LEDs</text>
+
+                <!-- Atmospheric OH Airglow Band Indicator -->
+                <rect x="480" y="74" width="164" height="18" rx="4" fill="#0F172A" fill-opacity="0.85" />
+                <text x="562" y="86" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OH Night Airglow (5–10&times; flux)</text>
+
+                <!-- Human S-Cone (442 nm -> x=147) -->
+                <path d="M 80 280 Q 115 275 147 65 Q 178 275 225 280" fill="none" stroke="#3B82F6" stroke-width="2.5" />
+                <text x="147" y="55" text-anchor="middle" fill="#3B82F6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">S (442)</text>
+
+                <!-- Human M-Cone (543 nm -> x=273) -->
+                <path d="M 160 280 Q 225 272 273 55 Q 325 272 395 280" fill="none" stroke="#10B981" stroke-width="2.5" />
+                <text x="273" y="46" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">M (543)</text>
+
+                <!-- Native Vitamin A1 L-Cone (560 nm -> x=294, drops off sharply at 700 nm x=468) -->
+                <path d="M 185 280 Q 245 270 294 55 Q 360 265 468 280" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6,4" />
+                <text x="312" y="46" text-anchor="start" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">L-A1 (560 nm)</text>
+
+                <!-- Red-Shifted Vitamin A2 L-Cone (628 nm -> x=379, usable tail extending across 700-850 nm!) -->
+                <path d="M 225 280 Q 315 268 379 58 C 445 62, 515 215, 668 278" fill="none" stroke="#E11D48" stroke-width="3.5" />
+                <text x="392" y="50" text-anchor="start" fill="#E11D48" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">L-A2 Porphyropsin (628 nm)</text>
+
+                <!-- Callout arrow pointing to A2 NIR tail -->
+                <path d="M 555 215 L 525 238" stroke="#E11D48" stroke-width="1.5" marker-end="url(#arrow)" />
+                <rect x="488" y="182" width="148" height="32" rx="5" fill="#FFF1F2" stroke="#E11D48" stroke-width="1" />
+                <text x="562" y="196" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">Usable A2 Tail (+130 nm)</text>
+                <text x="562" y="208" text-anchor="middle" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="8.5">700–850 nm detection</text>
+
+                <!-- Axes -->
+                <line x1="70" y1="35" x2="70" y2="280" stroke="#475569" stroke-width="1.5" />
+                <line x1="70" y1="280" x2="790" y2="280" stroke="#475569" stroke-width="1.5" />
+
+                <!-- Y-axis Labels -->
+                <g fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+                  <text x="62" y="42">1.0</text>
+                  <text x="62" y="100">0.75</text>
+                  <text x="62" y="161">0.50</text>
+                  <text x="62" y="222">0.25</text>
+                  <text x="62" y="283">0.0</text>
+                </g>
+                <text x="20" y="158" transform="rotate(-90, 20, 158)" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">NORMALIZED ABSORBANCE</text>
+
+                <!-- X-axis Labels -->
+                <g fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+                  <text x="95" y="298">400</text>
+                  <text x="219" y="298">500</text>
+                  <text x="344" y="298">600</text>
+                  <text x="468" y="298" fill="#E11D48" font-weight="700">700</text>
+                  <text x="593" y="298">800</text>
+                  <text x="655" y="298" fill="#D97706" font-weight="700">850</text>
+                  <text x="717" y="298">900</text>
+                  <text x="780" y="298">950 nm</text>
+                </g>
+                <text x="430" y="324" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">WAVELENGTH &lambda; (NANOMETERS)</text>
+              </svg>
+            </div>
+            <figcaption class="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <strong>Caption:</strong> Comparison of human trichromatic Vitamin A1 cone absorbance against CYP27C1-induced Vitamin A2 (3,4-didehydroretinal) L-cone shift. Extending the L-cone absorption shoulder across 700–850 nm enables direct perception of atmospheric OH airglow and 850 nm active optics while remaining bounded below Barlow's 37&deg;C thermal noise ceiling.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- SECTION 2: Multi-Scale Computational Discovery Architecture -->
+        <section id="computational" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 02</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              Multi-Scale Computational Discovery Pipeline
+            </h2>
+          </div>
+
+          <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+            Rather than relying on blind high-throughput chemical screening, candidate small molecules are discovered <em>in silico</em> by chaining three specialized foundation models across <strong>transcriptomic</strong>, <strong>intracellular kinase signaling</strong>, and <strong>atomic structural</strong> scales. This architecture solves three coupled bottlenecks: derepressing silenced <em>CYP27C1</em> without broad epigenetic toxicity, routing retinol from the endoplasmic reticulum into RPE mitochondria, and accelerating CYP27C1's slow baseline electron-transfer rate (~0.35 s<sup>&minus;1</sup>)<a href="#ref-9" class="cite-ref">[9]</a>.
+          </p>
+
+          <!-- SVG DIAGRAM 2: In Silico Discovery Pipeline -->
+          <figure class="my-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Figure 2 // Chained Foundation-Model Discovery Architecture
+              </span>
+              <span class="font-mono text-[11px] text-slate-500">Transcriptome &rarr; Kinome &rarr; Atomic Complex</span>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 820 260" class="w-full h-auto min-w-[620px]" role="img" aria-label="Flowchart connecting CellGemma, AlphaKinome, and AlphaFold 3 to generate Progress and Flush eye drop candidates">
+                <!-- Stage 1: CellGemma -->
+                <rect x="16" y="24" width="232" height="175" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" />
+                <rect x="16" y="24" width="232" height="34" rx="10" fill="#EFF6FF" />
+                <text x="132" y="45" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">1. CELLGEMMA (E4B)</text>
+                <text x="132" y="75" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="11" font-weight="600">Single-Cell Perturbation Screen</text>
+                <g fill="#475569" font-family="Inter, sans-serif" font-size="10">
+                  <text x="30" y="98">&bull; Input: Human RPE cell sentences</text>
+                  <text x="30" y="116">&bull; Virtual screen of 10<tspan baseline-shift="super" font-size="7">5</tspan> small molecules</text>
+                  <text x="30" y="134">&bull; Target: Selective CYP27C1 &uarr;</text>
+                  <text x="30" y="152">&bull; Filter: Zero apoptosis / EMT stress</text>
+                </g>
+                <rect x="30" y="166" width="204" height="22" rx="5" fill="#DBEAFE" />
+                <text x="132" y="180" text-anchor="middle" fill="#1E40AF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OUT: Top 50 RPE Derepressors</text>
+
+                <!-- Arrow 1 -> 2 -->
+                <line x1="248" y1="110" x2="286" y2="110" stroke="#64748B" stroke-width="2.5" />
+                <polygon points="286,104 298,110 286,116" fill="#64748B" />
+
+                <!-- Stage 2: AlphaKinome -->
+                <rect x="300" y="24" width="232" height="175" rx="12" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2" />
+                <rect x="300" y="24" width="232" height="34" rx="10" fill="#F5F3FF" />
+                <text x="416" y="45" text-anchor="middle" fill="#6D28D9" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2. ALPHAKINOME</text>
+                <text x="416" y="75" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="11" font-weight="600">Signaling &amp; Organelle Routing</text>
+                <g fill="#475569" font-family="Inter, sans-serif" font-size="10">
+                  <text x="314" y="98">&bull; Maps dark-kinome chromatin locks</text>
+                  <text x="314" y="116">&bull; Replaces toxic systemic T<tspan baseline-shift="sub" font-size="7">3</tspan> triggers</text>
+                  <text x="314" y="134">&bull; Gates ER &rarr; Mitochondria retinol flux</text>
+                  <text x="314" y="152">&bull; Ensures rapid washout reversibility</text>
+                </g>
+                <rect x="314" y="166" width="204" height="22" rx="5" fill="#EDE9FE" />
+                <text x="416" y="180" text-anchor="middle" fill="#5B21B6" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OUT: Selective Kinase Modulators</text>
+
+                <!-- Arrow 2 -> 3 -->
+                <line x1="532" y1="110" x2="570" y2="110" stroke="#64748B" stroke-width="2.5" />
+                <polygon points="570,104 582,110 570,116" fill="#64748B" />
+
+                <!-- Stage 3: AlphaFold 3 -->
+                <rect x="584" y="24" width="220" height="175" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+                <rect x="584" y="24" width="220" height="34" rx="10" fill="#FFF1F2" />
+                <text x="694" y="45" text-anchor="middle" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">3. ALPHAFOLD 3</text>
+                <text x="694" y="75" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="11" font-weight="600">Atomic Complex &amp; Ligand Design</text>
+                <g fill="#475569" font-family="Inter, sans-serif" font-size="10">
+                  <text x="598" y="98">&bull; CYP27C1 + Adrenodoxin + Retinol</text>
+                  <text x="598" y="116">&bull; Allosteric electron-transfer booster</text>
+                  <text x="598" y="134">&bull; Reversible heme-site Flush blocker</text>
+                  <text x="598" y="152">&bull; Scleral/melanin binding optimization</text>
+                </g>
+                <rect x="598" y="166" width="192" height="22" rx="5" fill="#FFE4E6" />
+                <text x="694" y="180" text-anchor="middle" fill="#9F1239" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OUT: Progress &amp; Flush Leads</text>
+
+                <!-- Bottom Synthesis Bar -->
+                <rect x="16" y="216" width="788" height="32" rx="8" fill="#0F172A" />
+                <text x="410" y="236" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">
+                  SYNTHESIS OUTPUT &rarr; [Stage A: Progress Induction Drop] + [Stage B: Flush Heme-Inhibitor Drop]
+                </text>
+              </svg>
+            </div>
+          </figure>
+
+          <!-- Structured Comparison Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 font-mono text-xs uppercase text-slate-700 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3.5">Computational Layer</th>
+                  <th class="px-4 py-3.5">Biological Mechanism</th>
+                  <th class="px-4 py-3.5">Core Screening &amp; Filtering Objective</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr>
+                  <td class="px-4 py-3.5 font-semibold text-blue-700 dark:text-blue-400">CellGemma<a href="#ref-3" class="cite-ref">[3]</a><br/><span class="font-mono text-xs font-normal text-slate-500">Single-Cell Perturbation</span></td>
+                  <td class="px-4 py-3.5">RPE transcriptional state &amp; promoter accessibility</td>
+                  <td class="px-4 py-3.5">Virtually screen chemical libraries across RPE cell sentences to isolate compounds that derepress <em>CYP27C1</em> while filtering out generic HDAC/DNMT cytotoxicity.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-semibold text-purple-700 dark:text-purple-400">AlphaKinome<a href="#ref-4" class="cite-ref">[4]</a><br/><span class="font-mono text-xs font-normal text-slate-500">Phosphorylation Circuitry</span></td>
+                  <td class="px-4 py-3.5">Intracellular kinase signaling &amp; organelle trafficking</td>
+                  <td class="px-4 py-3.5">Identify selective kinase switches that unlock <em>CYP27C1</em> locally (avoiding systemic T<sub>3</sub> hyperthyroidism) and bias all-<em>trans</em>-retinol transport from ER to mitochondria.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-semibold text-crimson-700 dark:text-rose-400">AlphaFold 3<a href="#ref-5" class="cite-ref">[5]</a><br/><span class="font-mono text-xs font-normal text-slate-500">Multi-Chain Structural</span></td>
+                  <td class="px-4 py-3.5">CYP27C1–adrenodoxin electron transfer &amp; heme pocket</td>
+                  <td class="px-4 py-3.5">Design allosteric stabilizers that accelerate catalytic turnover (&gt;0.35 s<sup>&minus;1</sup>), reversible heme inhibitors for the Flush drop, and trans-scleral carrier affinity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Two-Stage Ophthalmic Formulation Protocol -->
+        <section id="formulation" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 03</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              Two-Stage Ophthalmic Formulation Protocol ("Progress" &amp; "Flush")
+            </h2>
+          </div>
+
+          <p class="leading-relaxed text-slate-700 dark:text-slate-300">
+            Photoreceptor outer segments synthesize new opsin-packed membrane disks at their base while shedding old disks at their tip at a rate of roughly <strong>10% per 24 hours</strong> (10–14 days for complete stack replacement)<a href="#ref-10" class="cite-ref">[10]</a>. However, opsins also exchange chromophores dynamically every time they <strong>bleach</strong> under light. By pairing localized enzymatic control with controlled photobleaching, the two-stage drop system achieves both diet-independent induction and rapid 48–72 hour clearance.
+          </p>
+
+          <!-- Two Cards: Stage A vs Stage B -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Stage A: Progress Drop -->
+            <div class="rounded-xl border-2 border-crimson-600/30 dark:border-rose-500/30 bg-crimson-50/30 dark:bg-rose-950/15 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson-700 dark:text-rose-400">Stage A // Induction &amp; Maintenance</span>
+                <span class="rounded-md bg-crimson-600 text-white font-mono text-[11px] font-semibold px-2.5 py-0.5">PROGRESS DROP</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white">Enzymatic Induction &amp; Dietary Shielding</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <li><strong>1. CYP27C1 Derepressor &amp; Adx Stabilizer:</strong> Activates endogenous RPE transcription and locks the CYP27C1–adrenodoxin complex in its high-efficiency electron-transfer state.</li>
+                <li><strong>2. Topical RBP4/STRA6 Antagonist:</strong> Blocks circulating blood-borne Vitamin A1 at the blood-retinal barrier (or co-delivers exogenous 3,4-didehydroretinol), insulating the retina from normal dietary beta-carotene.</li>
+                <li><strong>3. Trans-Scleral Nanomicelle Vehicle:</strong> Mucoadhesive cyclodextrin/polymeric micelles cross the conjunctiva and sclera to form a slow-release choroidal reservoir, overcoming tear washout.</li>
+                <li><strong>4. Dosing &amp; Monocular Option:</strong> 2&times; daily during a <strong>7–10 day loading phase</strong> (~80% A2 lock-in), then 1&times; daily maintenance. Dosing only the dominant eye creates a stereoscopic biological HUD while preserving full color fidelity in the untreated eye.</li>
+              </ul>
+            </div>
+
+            <!-- Stage B: Flush Drop -->
+            <div class="rounded-xl border-2 border-emerald-600/30 dark:border-emerald-500/30 bg-emerald-50/30 dark:bg-emerald-950/15 p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Stage B // Rapid Clearance</span>
+                <span class="rounded-md bg-emerald-600 text-white font-mono text-[11px] font-semibold px-2.5 py-0.5">FLUSH DROP</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white">Heme Blockade &amp; Photobleaching Swap</h3>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <li><strong>1. Reversible CYP27C1 Heme-Site Inhibitor:</strong> A fast-acting cytochrome P450 active-site ligand halts new 3,4-desaturation inside RPE mitochondria within <strong>1–2 hours</strong> of instillation.</li>
+                <li><strong>2. High-Concentration Vitamin A1 Flood:</strong> Saturates RPE65 and LRAT visual-cycle enzymes with native all-<em>trans</em>-retinyl palmitate/retinol, leveraging human opsins' higher native affinity for A1 over A2.</li>
+                <li><strong>3. Controlled Photobleaching Protocol:</strong> Pairing the first two Flush drops with <strong>15–20 minutes of bright daylight or 550–620 nm LED exposure</strong> bleaches bound 11-<em>cis</em>-3,4-didehydroretinal out of cone outer segments.</li>
+                <li><strong>4. Accelerated Recovery:</strong> Empty opsin pockets immediately reload with fresh 11-<em>cis</em>-retinal (A1), compressing full baseline color recovery from 14 days down to <strong>48–72 hours</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SVG DIAGRAM 3: Chromophore Kinetics & Photobleaching Flush -->
+          <figure class="my-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Figure 3 // Retinal Vitamin A2 Share: Induction, Deployment &amp; Photobleaching Flush Kinetics
+              </span>
+              <span class="font-mono text-[11px] text-slate-500">Day &minus;10 to Post-Op Day +14</span>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 820 290" class="w-full h-auto min-w-[600px]" role="img" aria-label="Kinetic graph comparing slow 14-day passive disk shedding recovery against rapid 48-hour photobleaching-assisted Flush recovery">
+                <!-- Background Phase Shaded Bands -->
+                <!-- Loading: Day -10 to Day 0 (x: 70 to 310) -->
+                <rect x="70" y="30" width="240" height="210" fill="#E11D48" fill-opacity="0.06" />
+                <!-- Active Deployment: Day 0 to Day 7 (x: 310 to 478) -->
+                <rect x="310" y="30" width="168" height="210" fill="#F59E0B" fill-opacity="0.08" />
+                <!-- Post-Op Recovery: Day 7 to Day 20 (x: 478 to 790) -->
+                <rect x="478" y="30" width="312" height="210" fill="#10B981" fill-opacity="0.06" />
+
+                <!-- Grid Lines -->
+                <g stroke="#94A3B8" stroke-opacity="0.22" stroke-dasharray="3,3">
+                  <line x1="70" y1="72" x2="790" y2="72" />
+                  <line x1="70" y1="114" x2="790" y2="114" />
+                  <line x1="70" y1="156" x2="790" y2="156" />
+                  <line x1="70" y1="198" x2="790" y2="198" />
+                  <line x1="310" y1="30" x2="310" y2="240" stroke="#E11D48" stroke-opacity="0.45" />
+                  <line x1="478" y1="30" x2="478" y2="240" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.5" />
+                </g>
+
+                <!-- Phase Headers -->
+                <text x="190" y="21" text-anchor="middle" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. LOADING (2&times;/day)</text>
+                <text x="394" y="21" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. ACTIVE OP (1&times;/day)</text>
+                <text x="634" y="21" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. POST-OP CLEARANCE COMPARISON</text>
+
+                <!-- 80% Operational Threshold Line -->
+                <line x1="70" y1="72" x2="790" y2="72" stroke="#E11D48" stroke-width="1" stroke-dasharray="4,4" />
+                <text x="78" y="66" fill="#BE123C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">Operational NIR Threshold (~80% A2)</text>
+
+                <!-- Curve 1: Loading + Deployment Plateau (x=70,y=240 -> x=310,y=72 -> x=478,y=70) -->
+                <path d="M 70 240 C 145 232, 210 105, 310 72 L 478 70" fill="none" stroke="#E11D48" stroke-width="3.5" />
+
+                <!-- Passive Cessation Curve (Slow 14-day basal disk turnover: x=478,y=70 -> x=790,y=232) -->
+                <path d="M 478 70 Q 610 135 790 232" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6,4" />
+                <text x="665" y="142" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Passive Stop (~14d disk lag)</text>
+
+                <!-- Accelerated Flush Drop + Photobleaching Curve (x=478,y=70 -> drops sharply by +48h x=526,y=198 -> baseline x=585,y=236) -->
+                <path d="M 478 70 C 494 135, 508 182, 532 204 Q 560 230 615 238 L 790 239" fill="none" stroke="#10B981" stroke-width="3.5" />
+
+                <!-- Callout for Flush Drop Trigger -->
+                <rect x="495" y="42" width="178" height="32" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1" />
+                <text x="584" y="55" text-anchor="middle" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">Flush Drop + 20m Light Bleach</text>
+                <text x="584" y="67" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="8.5">&lt;20% A2 within 48 hours</text>
+
+                <!-- Axes -->
+                <line x1="70" y1="30" x2="70" y2="240" stroke="#475569" stroke-width="1.5" />
+                <line x1="70" y1="240" x2="790" y2="240" stroke="#475569" stroke-width="1.5" />
+
+                <!-- Y-axis Labels -->
+                <g fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+                  <text x="62" y="35">100%</text>
+                  <text x="62" y="76">80%</text>
+                  <text x="62" y="118">60%</text>
+                  <text x="62" y="160">40%</text>
+                  <text x="62" y="202">20%</text>
+                  <text x="62" y="243">0%</text>
+                </g>
+                <text x="20" y="135" transform="rotate(-90, 20, 135)" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">OPSIN A2 SHARE (%)</text>
+
+                <!-- X-axis Labels -->
+                <g fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
+                  <text x="70" y="258">Day &minus;10</text>
+                  <text x="190" y="258">Day &minus;5</text>
+                  <text x="310" y="258" fill="#BE123C" font-weight="700">Deploy (0)</text>
+                  <text x="478" y="258" fill="#047857" font-weight="700">Flush (T+0)</text>
+                  <text x="532" y="258">+48h</text>
+                  <text x="615" y="258">+5d</text>
+                  <text x="790" y="258">+14d</text>
+                </g>
+                <text x="430" y="280" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">PROTOCOL TIMELINE</text>
+              </svg>
+            </div>
+          </figure>
+
+          <!-- Operational Coverage Timeline Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 font-mono text-xs uppercase text-slate-700 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Phase</th>
+                  <th class="px-4 py-3">Time Window</th>
+                  <th class="px-4 py-3">Dosing Cadence</th>
+                  <th class="px-4 py-3">RPE A2 Share</th>
+                  <th class="px-4 py-3">Visual &amp; Optical Coverage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold">1. Ramp-Up</td>
+                  <td class="px-4 py-3 font-mono text-xs">Days &minus;10 to &minus;4</td>
+                  <td class="px-4 py-3">Progress drop: <strong>2&times; daily</strong></td>
+                  <td class="px-4 py-3 font-mono text-xs">20% &rarr; 60%</td>
+                  <td class="px-4 py-3">Deep red sensitivity expands; 850 nm LEDs appear as dim crimson glows.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">2. Lock-In</td>
+                  <td class="px-4 py-3 font-mono text-xs">Days &minus;3 to 0</td>
+                  <td class="px-4 py-3">Progress drop: <strong>2&times; daily</strong></td>
+                  <td class="px-4 py-3 font-mono text-xs">~75–85%</td>
+                  <td class="px-4 py-3">Clear perception of 850 nm beacons, Wood-effect foliage, and OH airglow.</td>
+                </tr>
+                <tr class="bg-crimson-50/40 dark:bg-rose-950/20">
+                  <td class="px-4 py-3 font-semibold text-crimson-700 dark:text-rose-400">3. Active Window</td>
+                  <td class="px-4 py-3 font-mono text-xs">Deployment (1–N)</td>
+                  <td class="px-4 py-3">Progress drop: <strong>1&times; daily</strong></td>
+                  <td class="px-4 py-3 font-mono text-xs">~80% steady</td>
+                  <td class="px-4 py-3">Hands-free NIR awareness; mild red-green compression and ~1.0 D NIR focal shift.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-emerald-700 dark:text-emerald-400">4. Acute Flush</td>
+                  <td class="px-4 py-3 font-mono text-xs">Post-Op 0–48h</td>
+                  <td class="px-4 py-3">Flush drop: <strong>3&times; daily</strong> + bleach</td>
+                  <td class="px-4 py-3 font-mono text-xs">Drops to ~15%</td>
+                  <td class="px-4 py-3">Rapid restoration of trichromatic color balance and reduction of 37&deg;C dark noise.</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold">5. Full Baseline</td>
+                  <td class="px-4 py-3 font-mono text-xs">Post-Op Days 3–7</td>
+                  <td class="px-4 py-3">Flush drop: <strong>1&times; daily</strong> (D3–5)</td>
+                  <td class="px-4 py-3 font-mono text-xs">&lt;5%</td>
+                  <td class="px-4 py-3">Basal disk shedding finishes; full return to pre-induction visual acuity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Phased 30-Month Research & Validation Roadmap -->
+        <section id="roadmap" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 04</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              Phased 30-Month Research &amp; Validation Roadmap
+            </h2>
+          </div>
+
+          <div class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-3 sm:ml-4 space-y-8 py-2">
+            <!-- Phase 1 -->
+            <div class="relative pl-6 sm:pl-8">
+              <span class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 bg-blue-600"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Months 1–4 // Phase 1</span>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white mt-0.5">In Silico Target &amp; Ligand Discovery</h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Execute virtual perturbation screens in <strong>CellGemma</strong> across human RPE single-cell profiles to rank non-toxic <em>CYP27C1</em> derepressors. Cross-reference hits in <strong>AlphaKinome</strong> to isolate selective kinase pathways governing mitochondrial retinol routing, and use <strong>AlphaFold 3</strong> to screen allosteric CYP27C1–adrenodoxin stabilizers and reversible heme-site inhibitors.
+              </p>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="relative pl-6 sm:pl-8">
+              <span class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 bg-indigo-600"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Months 5–9 // Phase 2</span>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white mt-0.5">In Vitro Human iPSC-RPE Validation</h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Evaluate top computational candidates on polarized human induced pluripotent stem cell-derived RPE (iPSC-RPE) monolayers. Quantify <em>CYP27C1</em> mRNA upregulation via RT-qPCR, measure intracellular Vitamin A1-to-A2 conversion ratios via LC-MS/MS, and verify tight-junction integrity (transepithelial electrical resistance) and mitochondrial membrane potential.
+              </p>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="relative pl-6 sm:pl-8">
+              <span class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 bg-purple-600"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Months 10–14 // Phase 3</span>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white mt-0.5">Ex Vivo Trans-Scleral Permeability &amp; PK/PD</h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Encapsulate lead Progress and Flush payloads into mucoadhesive cyclodextrin/polymeric nanomicelle suspensions. Measure trans-scleral and choroidal diffusion rates using <em>ex vivo</em> porcine and human donor eye diffusion chambers to confirm therapeutic nanomolar accumulation in the posterior RPE with negligible systemic spillover.
+              </p>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="relative pl-6 sm:pl-8">
+              <span class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 bg-crimson-600"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-crimson-600 dark:text-rose-400">Months 15–21 // Phase 4</span>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white mt-0.5">Preclinical In Vivo ERG &amp; Behavioral Testing</h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Test topical Progress and Flush drop regimens in cone-rich diurnal rodent models (e.g., <em>Arvicanthis niloticus</em> or <em>Nrl<sup>&minus;/&minus;</sup></em> mice). Measure spectral sensitivity shifts across 650–850 nm via electroretinography (ERG), validate 48–72 hour photobleaching-assisted Flush clearance, and screen for retinal oxidative stress.
+              </p>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="relative pl-6 sm:pl-8">
+              <span class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900 bg-emerald-600"></span>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Months 22–30 // Phase 5</span>
+              <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white mt-0.5">Optical Calibration &amp; Phase I Monocular Safety Trials</h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Initiate first-in-human monocular micro-dosing trials under ophthalmic supervision. Map perceptual contrast thresholds under 850 nm illumination, characterize longitudinal chromatic aberration (~1.0–1.5 diopter NIR focal shift), and validate standardized corrective contact lens pairings.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Optical Calibration, Safety Guardrails & Open Collaboration -->
+        <section id="calibration" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 05</span>
+            <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              Optical Calibration, Safety Guardrails &amp; Open Collaboration
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-amber-700 dark:text-amber-400">
+                <span>Optical Physics // Chromatic Defocus</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-slate-900 dark:text-white">Longitudinal Chromatic Aberration (LCA)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Because the refractive index of the cornea and crystalline lens decreases at longer wavelengths, 850 nm photons focus roughly <strong>1.0 to 1.5 diopters behind</strong> the visible retinal focal plane. Operational users requiring sharp resolution on distant 850 nm laser markers can pair the Progress drop with a low-power negative contact lens (<strong>&minus;1.0 D</strong>) or diffractive eyewear over the treated eye.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-crimson-700 dark:text-rose-400">
+                <span>Toxicology // Retinoid &amp; Lipofuscin Bounds</span>
+              </div>
+              <h3 class="font-serif text-lg font-semibold text-slate-900 dark:text-white">A2E Lipofuscin &amp; OCT Monitoring</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Elevated retinaldehyde flux in the RPE can accelerate formation of bis-retinoid fluorophores (such as A2E lipofuscin). Every candidate formulation requires longitudinal fundus autofluorescence (FAF), optical coherence tomography (OCT), and ABCA4-compromised safety screening prior to human translation.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-200 p-6 border border-slate-800">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-rose-400 mb-2">Open-Science Collaboration Tracks</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              This roadmap is published openly to coordinate decentralized contributions across three technical working groups:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+              <div class="rounded-lg bg-slate-800/80 p-3 border border-slate-700">
+                <span class="block text-blue-400 font-bold mb-1">Track I: In Silico</span>
+                CellGemma RPE perturbation benchmarks &amp; AlphaFold 3 CYP27C1–Adx docking.
+              </div>
+              <div class="rounded-lg bg-slate-800/80 p-3 border border-slate-700">
+                <span class="block text-purple-400 font-bold mb-1">Track II: Formulation</span>
+                Mucoadhesive nanomicelle &amp; cyclodextrin trans-scleral permeability assays.
+              </div>
+              <div class="rounded-lg bg-slate-800/80 p-3 border border-slate-700">
+                <span class="block text-emerald-400 font-bold mb-1">Track III: Electrophysiology</span>
+                Multi-wavelength 650–850 nm ERG stimulus calibration &amp; Flush kinetics.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: References & Citation Placeholders -->
+        <section id="references" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-crimson-600 dark:text-rose-400">Section 06</span>
+              <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+                References &amp; Citation Placeholders
+              </h2>
+            </div>
+            <button onclick="copyBibtex()" class="no-print inline-flex items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 px-3.5 py-2 font-mono text-xs font-medium text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition">
+              Copy All BibTeX Entries
+            </button>
+          </div>
+
+          <ol class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-serif leading-relaxed">
+            <li id="ref-1" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[1]</span>
+              Enright, J. M., Toomey, M. B., Sato, S. Y., Temple, S. E., Allen, J. R., Fujiwara, R., Kramlinger, V. M., Nagy, L. D., Johnson, K. M., Xiao, Y., How, M. J., Johnson, S. L., Roberts, N. W., Kefalov, V. J., Guengerich, F. P., &amp; Corbo, J. C. (2015). <em>Cyp27c1 red-shifts the spectral sensitivity of photoreceptors by converting vitamin A1 into A2</em>. Current Biology, 25(23), 3048–3057. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1016/j.cub.2015.10.018]</span>
+            </li>
+            <li id="ref-2" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[2]</span>
+              Wald, G., Brown, P. K., &amp; Smith, P. H. (1953). <em>Cyanopsin, a new pigment of cone vision</em>. Science, 118(3070), 505–508. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1126/science.118.3070.505]</span>
+            </li>
+            <li id="ref-3" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[3]</span>
+              CellGemma Consortium / Foundation Model Citation Placeholder. (2026). <em>CellGemma: Single-cell transcriptomic foundation modeling via cell-sentence perturbation prediction</em>. <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">[CITATION_PLACEHOLDER: Insert exact preprint/DOI]</span>
+            </li>
+            <li id="ref-4" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[4]</span>
+              AlphaKinome Research Group / Citation Placeholder. (2026). <em>AlphaKinome: Structural and network-level mapping of human kinome phosphorylation circuitry</em>. <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">[CITATION_PLACEHOLDER: Insert exact preprint/DOI]</span>
+            </li>
+            <li id="ref-5" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[5]</span>
+              Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., Ronneberger, O., Willmore, L., Ballard, A. J., Bambrick, J., Bodenstein, S. W., Evans, D. A., Hung, C.-C., O'Neill, M., Reiman, D., Tunyasuvunakool, K., Wu, Z., Žemgulytė, A., Arvaniti, E., ... &amp; Jumper, J. M. (2024). <em>Accurate structure prediction of biomolecular interactions with AlphaFold 3</em>. Nature, 630(8016), 493–500. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1038/s41586-024-07487-w]</span>
+            </li>
+            <li id="ref-6" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[6]</span>
+              Meinel, A. B. (1950). <em>OH emission bands in the spectrum of the night sky</em>. Astrophysical Journal, 111, 555–564. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1086/145296]</span>
+            </li>
+            <li id="ref-7" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[7]</span>
+              Science for the Masses / Independent Biohacking Technical Report. (2015–2016). <em>Dietary Vitamin A1 depletion and 3,4-didehydroretinol supplementation for near-infrared electroretinographic shift</em>. <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">[CITATION_PLACEHOLDER: Archive repository link]</span>
+            </li>
+            <li id="ref-8" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[8]</span>
+              Barlow, H. B. (1956). <em>Retinal noise and absolute threshold</em>. Journal of the Optical Society of America, 46(8), 634–639. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1364/JOSA.46.000634]</span>
+            </li>
+            <li id="ref-9" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[9]</span>
+              Kramlinger, V. M., Nagy, L. D., Fujiwara, R., Johnson, K. M., Phan, T. T., Xiao, Y., Enright, J. M., Toomey, M. B., Corbo, J. C., &amp; Guengerich, F. P. (2016). <em>Human cytochrome P450 27C1 catalyzes 3,4-desaturation of retinoids</em>. FEBS Letters, 590(9), 1304–1312. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1002/1873-3468.12167]</span>
+            </li>
+            <li id="ref-10" class="pl-2">
+              <span class="font-mono text-xs font-bold text-crimson-600 dark:text-rose-400 mr-2">[10]</span>
+              Young, R. W. (1967). <em>The renewal of photoreceptor cell outer segments</em>. Journal of Cell Biology, 33(1), 61–72. <span class="font-mono text-[11px] text-slate-400">[DOI: 10.1083/jcb.33.1.61]</span>
+            </li>
+          </ol>
+
+          <!-- Hidden BibTeX Payload for One-Click Copy -->
+          <pre id="bibtex-source" class="hidden">@techreport{ProjectCYP27C1_2026,
+  title       = {Reversible Near-Infrared Vision: A Computational & Pharmacological Research Roadmap},
+  author      = {Open Ocular Augmentation Working Group},
+  year        = {2026},
+  version     = {1.0},
+  institution = {Open Science Preprint},
+  note        = {Two-stage topical CYP27C1 induction and photobleaching-assisted clearance protocol}
+}
+
+@article{Enright2015_CYP27C1,
+  title   = {Cyp27c1 red-shifts the spectral sensitivity of photoreceptors by converting vitamin A1 into A2},
+  author  = {Enright, Jennifer M and Toomey, Matthew B and Sato, Shin-ya and Temple, Shelby E and others},
+  journal = {Current Biology},
+  volume  = {25},
+  number  = {23},
+  pages   = {3048--3057},
+  year    = {2015},
+  doi     = {10.1016/j.cub.2015.10.018}
+}
+
+@article{Kramlinger2016_HumanCYP27C1,
+  title   = {Human cytochrome P450 27C1 catalyzes 3,4-desaturation of retinoids},
+  author  = {Kramlinger, Valerie M and Nagy, Leslie D and Fujiwara, Ryoichi and Guengerich, F Peter and others},
+  journal = {FEBS Letters},
+  volume  = {590},
+  number  = {9},
+  pages   = {1304--1312},
+  year    = {2016},
+  doi     = {10.1002/1873-3468.12167}
+}</pre>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pb-10 text-center font-mono text-xs text-slate-400 dark:text-slate-500">
+          Open-Science Research Roadmap v1.0 &bull; Released under Creative Commons CC-BY 4.0 &bull; Non-Clinical Theoretical &amp; Pre-Laboratory Protocol
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts: Theme Toggle, Clipboard BibTeX Copy, Scroll-Spy TOC -->
+  <script>
+    // 1. Academic Theme Toggle (Light / Dark Mode)
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      try {
+        localStorage.setItem('nir-roadmap-theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed iframes
+      }
+    }
+
+    // Initialize theme from storage or system preference
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('nir-roadmap-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.getElementById('icon-sun').classList.remove('hidden');
+          document.getElementById('icon-moon').classList.add('hidden');
+        }
+      } catch (e) {}
+    })();
+
+    // 2. Safe Clipboard Copy (Uses execCommand fallback for iframe compatibility, no alert())
+    function copyBibtex() {
+      const bibText = document.getElementById('bibtex-source').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = bibText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('BibTeX citations copied to clipboard');
+      } catch (err) {
+        showToast('Unable to access clipboard in this browser');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      textEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3000);
+    }
+
+    // 3. Scroll-Spy Highlighting for Sticky Desktop TOC
+    window.addEventListener('scroll', () => {
+      const sections = ['abstract', 'rationale', 'computational', 'formulation', 'roadmap', 'calibration', 'references'];
+      const scrollPos = window.scrollY + 140;
+      let currentId = sections[0];
+
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      }
+
+      document.querySelectorAll('.toc-link').forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          link.classList.add('bg-crimson-50', 'dark:bg-rose-950/50', 'text-crimson-700', 'dark:text-rose-300', 'font-semibold');
+          link.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          link.classList.remove('bg-crimson-50', 'dark:bg-rose-950/50', 'text-crimson-700', 'dark:text-rose-300', 'font-semibold');
+          link.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

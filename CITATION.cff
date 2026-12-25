@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you reference this research roadmap, ophthalmic protocol, or computational screening workflow, please cite it using the metadata below."
+type: software
+title: "Reversible Near-Infrared Vision: A Computational & Pharmacological Research Roadmap"
+abstract: "An open-science research roadmap detailing a non-invasive, reversible, two-stage topical eye-drop protocol (Progress and Flush formulations) designed to extend functional human visual sensitivity into the 700-850 nm near-infrared window via endogenous RPE CYP27C1 induction, trans-scleral nanocarrier delivery, and photobleaching-assisted chromophore cycling."
+authors:
+  - family-names: "[Your Last Name]"
+    given-names: "[Your First Name]"
+    alias: "[jabrown2031]"
+version: 1.0.0
+date-released: 2026-12-25
+license: CC-BY-4.0
+url: "https://github.com/jabrown2031/OBLONG_EXAMPLE"
+repository-code: "https://github.com/jabrown2031/OBLONG_EXAMPLE"
+keywords:
+  - near-infrared vision
+  - vitamin A2
+  - 3,4-didehydroretinal
+  - CYP27C1
+  - retinal pigment epithelium
+  - ocular pharmacology
+  - trans-scleral delivery
+  - computational biology
+  - CellGemma
+  - AlphaFold
+
