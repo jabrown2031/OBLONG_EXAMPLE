@@ -18,7 +18,7 @@ This roadmap combines **multi-scale *in silico* discovery** with a **two-stage t
 
 1. **Multi-Scale Computational Screening:**
    * **CellGemma:** Virtual single-cell perturbation screening to identify non-toxic small molecules that selectively derepress *CYP27C1* in human RPE cells.
-   * **AlphaKinome:** Kinase signaling network mapping to replace systemic thyroid hormone ($T_3$) triggers with selective phosphorylation switches governing chromatin opening and mitochondrial retinol transport.
+   * **AlphaFold Kinome:** Kinase signaling network mapping to replace systemic thyroid hormone ($T_3$) triggers with selective phosphorylation switches governing chromatin opening and mitochondrial retinol transport.
    * **AlphaFold 3:** Structural modeling of the *CYP27C1*–adrenodoxin electron-transfer complex to design allosteric catalytic boosters and reversible heme-site inhibitors.
 2. **Stage 1 — "Progress" Eye Drop (Induction & Maintenance):**
    * Delivers a *CYP27C1* derepressor, an allosteric adrenodoxin booster, and a localized RBP4/STRA6 dietary shield via mucoadhesive trans-scleral nanomicelles.
@@ -57,13 +57,13 @@ If you build upon this conceptual framework, ophthalmic dosing architecture, or 
 
 ```bibtex
 @misc{nir_vision_roadmap_2026,
-  author       = {[Your Last Name], [Your First Name]},
+  author       = {jabrown2031},
   title        = {Reversible Near-Infrared Vision: A Computational \& Pharmacological Research Roadmap},
   year         = {2026},
   month        = dec,
   version      = {1.0.0},
   publisher    = {GitHub / Zenodo},
-  url          = {[https://github.com/](https://github.com/)[jabrown2031]/[OBLONG_EXAMPLE]}
+  url          = {https://github.com/jabrown2031/OBLONG_EXAMPLE}
 }
 ```
 

@@ -4,9 +4,7 @@ type: software
 title: "Reversible Near-Infrared Vision: A Computational & Pharmacological Research Roadmap"
 abstract: "An open-science research roadmap detailing a non-invasive, reversible, two-stage topical eye-drop protocol (Progress and Flush formulations) designed to extend functional human visual sensitivity into the 700-850 nm near-infrared window via endogenous RPE CYP27C1 induction, trans-scleral nanocarrier delivery, and photobleaching-assisted chromophore cycling."
 authors:
-  - family-names: "[Your Last Name]"
-    given-names: "[Your First Name]"
-    alias: "[jabrown2031]"
+  - alias: "jabrown2031"
 version: 1.0.0
 date-released: 2026-12-25
 license: CC-BY-4.0
