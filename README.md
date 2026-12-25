@@ -2,7 +2,7 @@
 # Reversible Near-Infrared Vision: Computational & Pharmacological Research Roadmap
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue.svg)](#how-to-cite)
+[![DOI](https://zenodo.org/badge/github/1511639345.svg)](https://doi.org/10.5281/zenodo.25641900)
 
 An open-science research proposal and technical roadmap for extending functional human visual sensitivity into the **700–850 nm edge-near-infrared (NIR) spectrum** without permanent genetic modification, invasive intraocular injections, or restrictive Vitamin A1 starvation diets.
 
@@ -31,6 +31,7 @@ This roadmap combines **multi-scale *in silico* discovery** with a **two-stage t
 ## Repository Structure
 
 ```text
+├── index.html                # GitHub Pages root redirect to nir-vision-roadmap.html
 ├── nir-vision-roadmap.html   # Standalone publication whitepaper with inline SVG diagrams
 ├── CITATION.cff              # Machine-readable citation metadata for GitHub & Zenodo
 ├── LICENSE                   # Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -63,6 +64,7 @@ If you build upon this conceptual framework, ophthalmic dosing architecture, or 
   month        = dec,
   version      = {1.0.0},
   publisher    = {GitHub / Zenodo},
+  doi          = {10.5281/zenodo.25641900},
   url          = {https://github.com/jabrown2031/OBLONG_EXAMPLE}
 }
 ```
